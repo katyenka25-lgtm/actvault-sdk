@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actvault"
+version = "0.1.0"
+description = "Zero-dependency Python client for the ActVault EU AI Act audit-log API."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["actvault", "eu-ai-act", "audit-log", "mcp"]
+
+[tool.setuptools]
+py-modules = ["actvault"]

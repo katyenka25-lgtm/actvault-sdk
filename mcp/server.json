@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.katyenka25-lgtm/actvault",
+  "title": "ActVault – EU AI Act Audit Log",
+  "description": "Tamper-evident, hash-chained audit log for AI agent decisions. EU AI Act evidence, EU hosted.",
+  "version": "0.1.0",
+  "websiteUrl": "https://actvault-eu.fly.dev/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://actvault-eu.fly.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <your ActVault API key>, e.g. 'Bearer av_...'",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer av_..."
+        }
+      ]
+    }
+  ]
+}

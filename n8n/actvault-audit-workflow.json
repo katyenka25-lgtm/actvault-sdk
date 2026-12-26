@@ -1,0 +1,141 @@
+{
+  "name": "ActVault – AI Agent audit logger (EU AI Act)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f0c1a52-0b8e-4a51-9a55-1d0a7c0e0001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput || 'Summarise the customer request and propose the next step.' }}",
+        "options": {
+          "systemMessage": "You are a helpful business assistant. Keep answers short."
+        }
+      },
+      "id": "6f0c1a52-0b8e-4a51-9a55-1d0a7c0e0002",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://actvault-eu.fly.dev/v1/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ agent_id: 'n8n-ai-agent', agent_version: 'workflow-v1', event_type: 'decision', risk_level: 'limited', ai_act_article: 'Art. 12', input: $('When clicking \\'Test workflow\\'').first().json, output: $json.output ?? $json, metadata: { source: 'n8n', workflow: $workflow.name, execution_id: $execution.id }, redact_pii: true }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "6f0c1a52-0b8e-4a51-9a55-1d0a7c0e0003",
+      "name": "ActVault – log decision (POST /v1/events)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ],
+      "notes": "Create a Header Auth credential: Name = Authorization, Value = Bearer <YOUR_ACTVAULT_API_KEY>. The response contains seq, entry_hash and the Ed25519 signature. HTTP 429 quota_exceeded means the monthly plan quota is used up."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://actvault-eu.fly.dev/v1/verify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "6f0c1a52-0b8e-4a51-9a55-1d0a7c0e0004",
+      "name": "ActVault – verify chain",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## ActVault audit logger\n\n1. Attach a chat model (e.g. an EU-hosted model) to the **AI Agent** node.\n2. Create a **Header Auth** credential named `Authorization` with value `Bearer <YOUR_ACTVAULT_API_KEY>` and select it in both ActVault HTTP Request nodes.\n3. Run the workflow: the agent output is appended to your tamper-evident hash chain, then the chain is verified.\n\nDocs: https://actvault-eu.fly.dev/docs",
+        "height": 300,
+        "width": 420
+      },
+      "id": "6f0c1a52-0b8e-4a51-9a55-1d0a7c0e0005",
+      "name": "Setup notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "ActVault – log decision (POST /v1/events)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ActVault – log decision (POST /v1/events)": {
+      "main": [
+        [
+          {
+            "node": "ActVault – verify chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

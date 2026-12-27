@@ -14,7 +14,7 @@ import urllib.request
 from typing import Any, Dict, Optional, Union
 
 __version__ = "0.1.0"
-DEFAULT_BASE_URL = "https://actvault-eu.fly.dev"
+DEFAULT_BASE_URL = "https://actvault.io"
 
 
 class ActVaultError(Exception):

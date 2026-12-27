@@ -4,7 +4,7 @@
 //   const vault = new ActVaultClient({ apiKey: process.env.ACTVAULT_API_KEY });
 //   await vault.logEvent({ agent_id: 'support-agent', input: '...', output: '...' });
 
-export const DEFAULT_BASE_URL = 'https://actvault-eu.fly.dev';
+export const DEFAULT_BASE_URL = 'https://actvault.io';
 
 export class ActVaultError extends Error {
   constructor(message, { status, code, body } = {}) {
@@ -20,7 +20,7 @@ export class ActVaultClient {
   /**
    * @param {object} opts
    * @param {string} opts.apiKey   Tenant API key (av_...)
-   * @param {string} [opts.baseUrl] Defaults to https://actvault-eu.fly.dev
+   * @param {string} [opts.baseUrl] Defaults to https://actvault.io
    * @param {number} [opts.timeoutMs] Request timeout (default 30000)
    * @param {typeof fetch} [opts.fetch] Custom fetch implementation
    */

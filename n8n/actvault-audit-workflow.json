@@ -32,7 +32,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://actvault-eu.fly.dev/v1/events",
+        "url": "https://actvault.io/v1/events",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendHeaders": true,
@@ -64,7 +64,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "https://actvault-eu.fly.dev/v1/verify",
+        "url": "https://actvault.io/v1/verify",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {
@@ -82,7 +82,7 @@
     },
     {
       "parameters": {
-        "content": "## ActVault audit logger\n\n1. Attach a chat model (e.g. an EU-hosted model) to the **AI Agent** node.\n2. Create a **Header Auth** credential named `Authorization` with value `Bearer <YOUR_ACTVAULT_API_KEY>` and select it in both ActVault HTTP Request nodes.\n3. Run the workflow: the agent output is appended to your tamper-evident hash chain, then the chain is verified.\n\nDocs: https://actvault-eu.fly.dev/docs",
+        "content": "## ActVault audit logger\n\n1. Attach a chat model (e.g. an EU-hosted model) to the **AI Agent** node.\n2. Create a **Header Auth** credential named `Authorization` with value `Bearer <YOUR_ACTVAULT_API_KEY>` and select it in both ActVault HTTP Request nodes.\n3. Run the workflow: the agent output is appended to your tamper-evident hash chain, then the chain is verified.\n\nDocs: https://actvault.io/docs",
         "height": 300,
         "width": 420
       },

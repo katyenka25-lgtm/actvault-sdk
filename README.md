@@ -1,10 +1,10 @@
 # ActVault SDK
 
-Official client libraries and tooling for **[ActVault](https://actvault-eu.fly.dev)** — a tamper-evident, cryptographically chained decision log for business AI agents, built for EU AI Act record-keeping.
+Official client libraries and tooling for **[ActVault](https://actvault.io)** — a tamper-evident, cryptographically chained decision log for business AI agents, built for EU AI Act record-keeping.
 
-- Service: <https://actvault-eu.fly.dev>
-- API documentation (OpenAPI 3.1): <https://actvault-eu.fly.dev/docs> · <https://actvault-eu.fly.dev/openapi.json>
-- MCP endpoint (Streamable HTTP): `https://actvault-eu.fly.dev/mcp`
+- Service: <https://actvault.io>
+- API documentation (OpenAPI 3.1): <https://actvault.io/docs> · <https://actvault.io/openapi.json>
+- MCP endpoint (Streamable HTTP): `https://actvault.io/mcp`
 - Hosted in the EU (Frankfurt, `fra`). Operated by REM Rein e.U.
 
 > ActVault provides technical evidence infrastructure. It is not legal advice and does not by itself make a system compliant with the EU AI Act.
@@ -43,7 +43,7 @@ Requires Node.js 18+. Exit code `0` means the bundle is intact, `1` means tamper
 
 ## Quickstart
 
-Create a free account at <https://actvault-eu.fly.dev> to get an API key (`av_...`) and keep it in an environment variable:
+Create a free account at <https://actvault.io> to get an API key (`av_...`) and keep it in an environment variable:
 
 ```bash
 export ACTVAULT_API_KEY="av_..."
@@ -105,12 +105,12 @@ See [`python/README.md`](python/README.md) for all methods.
 ### REST (curl)
 
 ```bash
-curl -X POST https://actvault-eu.fly.dev/v1/events \
+curl -X POST https://actvault.io/v1/events \
   -H "Authorization: Bearer $ACTVAULT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"agent_id":"support-agent","event_type":"decision","input":"...","output":"...","redact_pii":true}'
 
-curl https://actvault-eu.fly.dev/v1/verify -H "Authorization: Bearer $ACTVAULT_API_KEY"
+curl https://actvault.io/v1/verify -H "Authorization: Bearer $ACTVAULT_API_KEY"
 ```
 
 ### n8n
@@ -125,7 +125,7 @@ Add the remote server with your API key as a Bearer token:
 {
   "mcpServers": {
     "actvault": {
-      "url": "https://actvault-eu.fly.dev/mcp",
+      "url": "https://actvault.io/mcp",
       "headers": { "Authorization": "Bearer av_..." }
     }
   }
@@ -136,7 +136,7 @@ Tools exposed: `log_decision`, `log_human_approval`, `verify_chain`, `export_evi
 
 ## Security
 
-Never commit API keys. If you believe you found a security issue, contact the operator via the details in the [Impressum](https://actvault-eu.fly.dev/legal/impressum).
+Never commit API keys. If you believe you found a security issue, contact the operator via the details in the [Impressum](https://actvault.io/legal/impressum).
 
 ## License
 

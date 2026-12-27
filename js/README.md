@@ -13,7 +13,7 @@ import { ActVaultClient, ActVaultError } from './actvault.mjs';
 
 const vault = new ActVaultClient({
   apiKey: process.env.ACTVAULT_API_KEY,
-  baseUrl: 'https://actvault-eu.fly.dev', // default
+  baseUrl: 'https://actvault.io', // default
 });
 
 // 1. Log an AI decision

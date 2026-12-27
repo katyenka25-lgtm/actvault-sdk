@@ -12,7 +12,7 @@ Copy `python/actvault.py` into your project, or install from this folder with `p
 import os
 from actvault import ActVaultClient, ActVaultError
 
-vault = ActVaultClient(api_key=os.environ["ACTVAULT_API_KEY"], base_url="https://actvault-eu.fly.dev")
+vault = ActVaultClient(api_key=os.environ["ACTVAULT_API_KEY"], base_url="https://actvault.io")
 
 # 1. Log an AI decision
 ev = vault.log_event(

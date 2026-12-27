@@ -4,11 +4,11 @@
   "title": "ActVault – EU AI Act Audit Log",
   "description": "Tamper-evident, hash-chained audit log for AI agent decisions. EU AI Act evidence, EU hosted.",
   "version": "0.1.0",
-  "websiteUrl": "https://actvault-eu.fly.dev/docs",
+  "websiteUrl": "https://actvault.io/docs",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://actvault-eu.fly.dev/mcp",
+      "url": "https://actvault.io/mcp",
       "headers": [
         {
           "name": "Authorization",
